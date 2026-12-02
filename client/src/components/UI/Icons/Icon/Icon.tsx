@@ -1,3 +1,4 @@
+import { legacyIconPaths } from './legacyIconPaths';
 import classes from './Icon.module.css';
 
 import { Icon as MDIcon } from '@mdi/react';
@@ -9,7 +10,7 @@ interface Props {
 
 export const Icon = (props: Props): JSX.Element => {
   const MDIcons = require('@mdi/js');
-  let iconPath = MDIcons[props.icon];
+  let iconPath = MDIcons[props.icon] || legacyIconPaths[props.icon];
 
   if (!iconPath) {
     console.log(`Icon ${props.icon} not found`);
